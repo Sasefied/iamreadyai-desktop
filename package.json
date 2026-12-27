@@ -1,0 +1,65 @@
+{
+  "name": "iamreadyai-desktop",
+  "version": "0.1.0",
+  "description": "IamReadyAI desktop application",
+  "author": "IamReadyAI",
+  "desktopName": "iamreadyai-desktop",
+  "private": true,
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "main": "src/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "dev": "cross-env IAMREADYAI_APP_URL=http://localhost:5174 electron .",
+    "dist": "electron-builder --publish never",
+    "dist:win": "electron-builder --win --publish never",
+    "dist:mac": "electron-builder --mac --publish never",
+    "dist:linux": "electron-builder --linux --publish never"
+  },
+  "devDependencies": {
+    "cross-env": "^10.1.0",
+    "electron": "^41.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.iamreadyai.desktop",
+    "productName": "IamReadyAI",
+    "icon": "src/icon.png",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "src/**/*"
+    ],
+    "artifactName": "IamReadyAI-${version}-${os}-${arch}.${ext}",
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "mac": {
+      "category": "public.app-category.education",
+      "target": [
+        "dmg",
+        "zip"
+      ]
+    },
+    "linux": {
+      "category": "Education",
+      "syncDesktopName": true,
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "synopsis": "IamReadyAI learning dashboard"
+    }
+  }
+}
